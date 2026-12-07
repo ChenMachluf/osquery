@@ -412,7 +412,6 @@ void getLxdCert(const std::string& url, QueryData& results) {
     const pt::ptree& node = tree.get_child("metadata");
     Row r;
     r["name"] = node.get<std::string>("name", "");
-    r["type"] = node.get<std::string>("type", "");
     r["fingerprint"] = node.get<std::string>("fingerprint", "");
     r["certificate_pem"] = node.get<std::string>("certificate", "");
     results.push_back(r);
