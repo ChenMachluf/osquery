@@ -423,7 +423,7 @@ void getLxdCert(const std::string& url, QueryData& results) {
 }
 
 /**
- * @brief Entry point for lxd_certificates table.
+ * @brief Entry point for lxd_certificates_test table.
  */
 QueryData genLxdCerts(QueryContext& context) {
   QueryData results;
