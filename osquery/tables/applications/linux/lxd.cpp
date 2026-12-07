@@ -414,7 +414,7 @@ void getLxdCert(const std::string& url, QueryData& results) {
     r["name"] = node.get<std::string>("name", "");
     r["type"] = node.get<std::string>("type", "");
     r["fingerprint"] = node.get<std::string>("fingerprint", "");
-    r["certificate"] = node.get<std::string>("certificate", "");
+    r["certificate_pem"] = node.get<std::string>("certificate", "");
     results.push_back(r);
   } catch (const pt::ptree_error& e) {
     VLOG(1) << "Error parsing details for certificate " << url << ": "
