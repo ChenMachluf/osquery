@@ -10,7 +10,7 @@ SELECT * FROM carves WHERE path LIKE '/tmp/files/%%' AND carve=1;
 
 The carving will happen once the scheduler dispatches the request. You can check on the `status` of a carve to see if it's completed yet. The status will be one of [STARTING, PENDING, SUCCESS, or FAILED](https://www.osquery.io/schema/current/#carves).
 
-## How to enable file carving
+## Enabling file carving
 
 File carving is disabled by default. In order to enable it, you must pass the flag `--disable_carver=false`.
 
