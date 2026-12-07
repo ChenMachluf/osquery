@@ -182,7 +182,6 @@ function(generateNativeTables)
     "linux/lxd_cluster.table:linux"
     "linux/lxd_cluster_members.table:linux"
     "linux/lxd_images.table:linux"
-    "linux/lxd_certificates_test.table:linux"
     "linux/lxd_networks.table:linux"
     "linux/lxd_storage_pools.table:linux"
     "linux/memory_info.table:linux"

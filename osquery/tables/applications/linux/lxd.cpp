@@ -398,51 +398,6 @@ QueryData genLxdImages(QueryContext& context) {
 }
 
 /**
- * @brief Get per-certificate info
- */
-void getLxdCert(const std::string& url, QueryData& results) {
-  pt::ptree tree;
-  Status s = lxdApi(url, tree);
-  if (!s.ok()) {
-    VLOG(1) << "Error getting LXD certificate " << url << ": " << s.what();
-    return;
-  }
-
-  try {
-    const pt::ptree& node = tree.get_child("metadata");
-    Row r;
-    r["name"] = node.get<std::string>("name", "");
-    r["fingerprint"] = node.get<std::string>("fingerprint", "");
-    r["certificate_pem"] = node.get<std::string>("certificate", "");
-    results.push_back(r);
-  } catch (const pt::ptree_error& e) {
-    VLOG(1) << "Error parsing details for certificate " << url << ": "
-            << e.what();
-  }
-}
-
-/**
- * @brief Entry point for lxd_certificates_test table.
- */
-QueryData genLxdCerts(QueryContext& context) {
-  QueryData results;
-
-  pt::ptree tree;
-  Status s = lxdApi("/1.0/certificates", tree);
-  if (!s.ok()) {
-    VLOG(1) << "Error getting LXD certificates: " << s.what();
-    return results;
-  }
-
-  for (const auto& node : tree.get_child("metadata")) {
-    std::string cert_url = node.second.data();
-    getLxdCert(cert_url, results);
-  }
-
-  return results;
-}
-
-/**
  * @brief Get per-network info additional
  */
 void getLxdNetworkState(const std::string& url, Row& row) {
